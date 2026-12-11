@@ -1,0 +1,13 @@
+{
+  "slug": "test-new-artikel",
+  "title": "Test new artikel",
+  "category": "Pawarta",
+  "status": "Terbit",
+  "date": "11/12/2026",
+  "location": "Semarang",
+  "author": "Ananta Pratama",
+  "caption": "Test Keterangan",
+  "imageAlt": "Test new artikel",
+  "content": "<p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Suspendisse posuere at metus vel sodales. Curabitur vulputate id ex blandit blandit. Nulla accumsan dolor vitae lectus scelerisque gravida. Aenean tempus congue erat, nec accumsan ante accumsan eget. Vivamus malesuada diam vel volutpat placerat. Nam eget orci magna. Vivamus sit amet facilisis tellus. Suspendisse accumsan fermentum purus sit amet scelerisque. Donec facilisis neque in pretium varius. Proin eget cursus mauris. Nulla scelerisque orci eu massa tristique consectetur vitae nec leo. Suspendisse elementum, justo nec pulvinar volutpat, neque nisi convallis odio, ac hendrerit ligula libero vitae eros.</p><p>Sed lacinia viverra lorem, in volutpat urna volutpat quis. Fusce non lacus consequat, semper augue non, molestie urna. Donec et posuere lacus, sed mollis tortor. Nam congue, quam non consequat dictum, mauris odio venenatis risus, sed tempus odio dui eu ligula. Sed mattis dignissim lacus. Quisque eleifend luctus ultricies. Duis dignissim rhoncus sapien, suscipit sagittis urna tempus a. Proin sollicitudin, justo non condimentum sollicitudin, lacus velit tincidunt dui, eu maximus arcu massa vel tortor. Pellentesque pellentesque pellentesque eros, vitae pulvinar augue blandit sit amet. Duis eu ligula non quam vulputate fringilla vel in lacus. Aliquam tortor sapien, aliquet a aliquam sit amet, mattis sit amet est.</p><p>Nam velit nisl, posuere non venenatis et, congue sed lorem. Nunc vel ante congue, lacinia lorem non, elementum mauris. Ut tincidunt magna interdum risus gravida varius ac vel ante. In lacinia vulputate quam vel lobortis. Morbi semper faucibus molestie. Integer quis metus neque. Nam consectetur, nibh eget cursus eleifend, dolor odio dictum libero, quis pretium neque tortor vel orci. Quisque maximus, purus eget porta interdum, dui ex consectetur ante, non tempus eros nisi eget purus. Phasellus tincidunt lacus vel felis pharetra, quis vulputate tortor maximus. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Cras commodo sapien arcu, a porta arcu sollicitudin in. Nulla ut ligula nibh. Praesent ac placerat nulla, ac ornare est. Curabitur rhoncus bibendum ipsum quis scelerisque.</p>",
+  "image": "/images/articles/test-new-artikel-mxiql57x.jpg"
+}
