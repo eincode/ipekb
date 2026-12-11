@@ -37,7 +37,7 @@ export default function ProfilPage() {
         </div>
         <div className="md:col-span-5 aspect-video rounded-md overflow-hidden bg-light-surface-container border border-light-outline-variant">
           <iframe
-            src="https://www.youtube-nocookie.com/embed/GZK7o0yLCLg"
+            src="https://www.youtube-nocookie.com/embed/XcT40WWioX4"
             title="Video profil DPD IPeKB Jawa Tengah"
             className="w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
