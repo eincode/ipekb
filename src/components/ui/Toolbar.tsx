@@ -21,16 +21,20 @@ export interface ToolbarButtonProps extends Omit<ComponentProps<'button'>, 'chil
   icon: string
   /** Required accessible label (e.g. "Tebal"). */
   label: string
+  /** Format is currently applied at the cursor (aria-pressed + highlighted). */
+  active?: boolean
 }
 
-export function ToolbarButton({ icon, label, className, type = 'button', ...rest }: ToolbarButtonProps) {
+export function ToolbarButton({ icon, label, active, className, type = 'button', ...rest }: ToolbarButtonProps) {
   return (
     <button
       type={type}
       aria-label={label}
+      aria-pressed={active}
       {...rest}
       className={cx(
-        'p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change',
+        'p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change disabled:opacity-40 disabled:pointer-events-none',
+        active && 'bg-light-surface-container-high text-brand-navy',
         className,
       )}
     >

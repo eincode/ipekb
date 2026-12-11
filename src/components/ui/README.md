@@ -32,7 +32,7 @@ Shared props: `as?: ElementType`, `tone?: 'default'|'muted'|'navy'|'gold'|'inher
 ## Buttons
 
 - **Button** — `variant?: 'primary'(gold, default)|'outline'(border, navy text)|'neutral'(border, dark text)|'danger'(red outline)|'link'(navy text, underline on hover)`, `size?: 'xs'|'sm'|'md'(default)|'lg'` (xs `px-3.5 py-1.5`, sm `px-4 py-2`, md `px-5 py-2.5`, lg `px-7 py-3`), `icon?` / `trailingIcon?` (Material Symbols names), `className`. With `to` renders react-router `Link`; otherwise `<button type="button">` (pass `type="submit"` for forms).
-  `<Button to="/pawarta/slug" size="lg">Baca Artikel</Button>` · `<Button icon="download" size="sm">Unduh Dokumen</Button>` · `<Button variant="danger" icon="delete">Hapus Artikel</Button>` · `<Button variant="outline" size="xs" icon="share">Bagikan</Button>` · `<Button variant="neutral">Simpan Draf</Button>` · `<Button type="submit" size="lg">Kirim Pesan</Button>`
+  `<Button to="/pawarta/slug" size="lg">Baca Artikel</Button>` · `<Button icon="download" size="sm">Unduh Dokumen</Button>` · `<Button variant="danger" icon="delete">Hapus Artikel</Button>` · `<Button variant="outline" size="xs" icon="share">Bagikan</Button>` · `<Button variant="neutral">Batal</Button>` · `<Button type="submit" size="lg">Kirim Pesan</Button>`
 - **IconButton** — `icon`, `label` (aria-label, required), `variant?: 'ghost'(default)|'nav'|'danger'|'inverse'`, `iconSize?`, `filled?`. `<IconButton variant="danger" icon="delete" label="Hapus artikel" onClick={...} />`
 - **BackLink** — Link props + children. `<BackLink to="/pawarta">Kembali ke Pawarta</BackLink>`
 - **Icon** — `name`, `filled?`, `size?: 'md'(16px, default)|'lg'|'xl'|'none'`. `<Icon name="arrow_forward" />`

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useRef, useState } from 'react'
 import {
   Badge,
   Button,
@@ -10,9 +10,8 @@ import {
   Text,
   Title,
   Toast,
-  Toolbar,
-  ToolbarButton,
-  ToolbarDivider,
+  ImageUpload,
+  RichTextEditor,
   Input,
   Card,
   Mono,
@@ -31,6 +30,7 @@ interface Article {
   date: string
   status: Status
   content: string
+  image?: string
 }
 
 interface FormState {
@@ -51,20 +51,8 @@ const SEED: Article[] = [
     date: a.date,
     status: 'Terbit' as const,
     content: a.paragraphs.map((p) => `<p>${p}</p>`).join(''),
+    image: a.image,
   })),
-]
-
-const NEW_CONTENT = '<p>Tuliskan isi artikel di sini...</p>'
-
-const RTE_ACTIONS: { cmd: string; val?: string; icon: string; label: string }[] = [
-  { cmd: 'bold', icon: 'format_bold', label: 'Tebal' },
-  { cmd: 'italic', icon: 'format_italic', label: 'Miring' },
-  { cmd: 'underline', icon: 'format_underlined', label: 'Garis bawah' },
-  { cmd: 'formatBlock', val: 'H3', icon: 'title', label: 'Subjudul' },
-  { cmd: 'insertUnorderedList', icon: 'format_list_bulleted', label: 'Daftar poin' },
-  { cmd: 'insertOrderedList', icon: 'format_list_numbered', label: 'Daftar bernomor' },
-  { cmd: 'formatBlock', val: 'BLOCKQUOTE', icon: 'format_quote', label: 'Kutipan' },
-  { cmd: 'removeFormat', icon: 'format_clear', label: 'Hapus format' },
 ]
 
 function toForm(a: Article): FormState {
@@ -78,12 +66,9 @@ export default function CmsArtikelPage() {
   const [query, setQuery] = useState('')
   const [form, setForm] = useState<FormState>(toForm(SEED[0]))
   const [toast, setToast] = useState<string | null>(null)
-  const editorRef = useRef<HTMLDivElement>(null)
+  const [content, setContent] = useState(SEED[0].content)
+  const [image, setImage] = useState<string | undefined>(SEED[0].image)
   const titleRef = useRef<HTMLInputElement>(null)
-
-  useEffect(() => {
-    if (editorRef.current) editorRef.current.innerHTML = SEED[0].content
-  }, [])
 
   const q = query.trim().toLowerCase()
   const filtered = articles.filter(
@@ -92,24 +77,22 @@ export default function CmsArtikelPage() {
 
   const isNew = selectedId === null
 
-  function setEditorHtml(html: string) {
-    if (editorRef.current) editorRef.current.innerHTML = html
-  }
-
   function loadArticle(a: Article) {
     setSelectedId(a.id)
     setForm(toForm(a))
-    setEditorHtml(a.content)
+    setContent(a.content)
+    setImage(a.image)
   }
 
   function startNew() {
     setSelectedId(null)
     setForm({ title: '', category: 'Pawarta', date: DEFAULT_DATE, status: 'Terbit' })
-    setEditorHtml(NEW_CONTENT)
+    setContent('')
+    setImage(undefined)
     titleRef.current?.focus()
   }
 
-  function save(statusOverride?: Status) {
+  function save() {
     const title = form.title.trim()
     if (!title) {
       setToast('Judul artikel tidak boleh kosong.')
@@ -119,8 +102,9 @@ export default function CmsArtikelPage() {
       title,
       category: form.category,
       date: form.date.trim() || DEFAULT_DATE,
-      status: statusOverride ?? form.status,
-      content: editorRef.current?.innerHTML ?? '',
+      status: form.status,
+      content,
+      image,
     }
     if (selectedId === null) {
       const id = articles.length ? Math.max(...articles.map((a) => a.id)) + 1 : 1
@@ -142,11 +126,6 @@ export default function CmsArtikelPage() {
     setToast('Artikel telah dihapus.')
     if (rest.length > 0) loadArticle(rest[0])
     else startNew()
-  }
-
-  function exec(cmd: string, val?: string) {
-    editorRef.current?.focus()
-    document.execCommand(cmd, false, val)
   }
 
   const badgeLabel = isNew ? 'Baru' : form.status
@@ -293,34 +272,11 @@ export default function CmsArtikelPage() {
             </label>
           </div>
 
+          <ImageUpload value={image} onChange={setImage} />
+
           <div className="flex flex-col gap-1.5">
-            <span className="font-label text-label-md text-light-on-surface">Isi Artikel (Rich Text Editor)</span>
-            <div className="border border-light-outline-variant rounded-sm overflow-hidden flex flex-col">
-              <Toolbar>
-                {RTE_ACTIONS.map((act, i) => (
-                  <span key={act.label} className="contents">
-                    {(i === 3 || i === 7) && <ToolbarDivider />}
-                    <ToolbarButton
-                      icon={act.icon}
-                      label={act.label}
-                      onMouseDown={(e) => {
-                        e.preventDefault()
-                        exec(act.cmd, act.val)
-                      }}
-                    />
-                  </span>
-                ))}
-              </Toolbar>
-              <div
-                ref={editorRef}
-                contentEditable
-                suppressContentEditableWarning
-                role="textbox"
-                aria-multiline="true"
-                aria-label="Konten artikel"
-                className="min-h-[260px] p-4 bg-light-surface text-light-on-surface font-body text-body-md leading-relaxed focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand-navy"
-              />
-            </div>
+            <span className="font-label text-label-md text-light-on-surface">Isi Artikel</span>
+            <RichTextEditor value={content} onChange={setContent} />
           </div>
 
           <div className="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
@@ -333,11 +289,8 @@ export default function CmsArtikelPage() {
               Hapus Artikel
             </Button>
             <div className="flex items-center gap-3">
-              <Button variant="neutral" onClick={() => save('Draf')}>
-                Simpan Draf
-              </Button>
-              <Button icon="save" onClick={() => save()}>
-                {isNew ? 'Terbitkan Artikel' : 'Perbarui Artikel'}
+              <Button icon="save" onClick={save}>
+                {isNew ? 'Simpan Artikel' : 'Perbarui Artikel'}
               </Button>
             </div>
           </div>
