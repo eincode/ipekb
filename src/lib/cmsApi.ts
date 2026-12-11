@@ -1,4 +1,5 @@
 import type { Article, ArticleInput } from './articleTypes'
+import type { LiteraturDoc, LiteraturInput } from './literaturTypes'
 
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   let res: Response
@@ -25,4 +26,17 @@ export const cmsApi = {
       (r) => r.article,
     ),
   remove: (slug: string) => request<{ ok: true }>(`/api/articles/${slug}`, { method: 'DELETE' }),
+}
+
+export const literaturApi = {
+  list: () => request<{ documents: LiteraturDoc[] }>('/api/literatur').then((r) => r.documents),
+  create: (input: LiteraturInput) =>
+    request<{ document: LiteraturDoc }>('/api/literatur', { method: 'POST', body: JSON.stringify(input) }).then(
+      (r) => r.document,
+    ),
+  update: (slug: string, input: LiteraturInput) =>
+    request<{ document: LiteraturDoc }>(`/api/literatur/${slug}`, { method: 'PUT', body: JSON.stringify(input) }).then(
+      (r) => r.document,
+    ),
+  remove: (slug: string) => request<{ ok: true }>(`/api/literatur/${slug}`, { method: 'DELETE' }),
 }

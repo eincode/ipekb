@@ -1,5 +1,3 @@
-import { CONTENT_DIR } from '../src/lib/articleTypes'
-
 export interface GithubEnv {
   GITHUB_TOKEN: string
   /** "owner/name" */
@@ -58,14 +56,14 @@ export async function fileExists(env: GithubEnv, path: string): Promise<boolean>
   return data.repository.object !== null
 }
 
-/** Raw JSON texts of every article file. */
-export async function readAllArticleTexts(env: GithubEnv): Promise<string[]> {
+/** Raw JSON texts of every .json file in a repo directory. */
+export async function readAllTexts(env: GithubEnv, dir: string): Promise<string[]> {
   const data = await gql<{
     repository: { object: { entries: { name: string; object: { text: string | null } | null }[] } | null }
   }>(
     env,
     `query($o:String!,$n:String!,$e:String!){repository(owner:$o,name:$n){object(expression:$e){... on Tree{entries{name object{... on Blob{text}}}}}}}`,
-    { o: owner(env), n: name(env), e: `${env.GITHUB_BRANCH}:${CONTENT_DIR}` },
+    { o: owner(env), n: name(env), e: `${env.GITHUB_BRANCH}:${dir}` },
   )
   const entries = data.repository.object?.entries ?? []
   return entries

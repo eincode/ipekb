@@ -1,7 +1,14 @@
 import { useState } from 'react'
 import { Button, Card, Chip, Container, Heading, Icon, Mono, PageTitle, Text, Title } from '../components/ui'
-import { LITERATUR_CATEGORIES as CATEGORIES, LITERATUR_DOCUMENTS as DOCUMENTS } from '../data/literatur'
-import type { LiteraturCategory as Category } from '../data/literatur'
+import { LITERATUR_CATEGORIES, fileExt, formatSize } from '../lib/literaturTypes'
+import type { LiteraturCategory, LiteraturDoc } from '../lib/literaturTypes'
+
+type Category = 'Semua' | LiteraturCategory
+const CATEGORIES: Category[] = ['Semua', ...LITERATUR_CATEGORIES]
+
+const DOCUMENTS: LiteraturDoc[] = Object.values(
+  import.meta.glob<LiteraturDoc>('../content/literatur/*.json', { eager: true, import: 'default' }),
+).sort((a, b) => Number(b.year) - Number(a.year) || a.title.localeCompare(b.title))
 
 export default function LiteraturPage() {
   const [active, setActive] = useState<Category>('Semua')
@@ -44,16 +51,16 @@ export default function LiteraturPage() {
       {visible.length > 0 && (
       <section className="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
         {visible.map((d) => (
-          <Card key={d.title} variant="action" as="article">
+          <Card key={d.slug} variant="action" as="article">
             <header className="flex flex-col gap-2">
-              <Mono>{d.meta}</Mono>
+              <Mono>{`${fileExt(d.file).toUpperCase()} • ${formatSize(d.size)} • ${d.year}`}</Mono>
               <Title as="h2" size="lg" tone="default" className="text-balance">
                 {d.title}
               </Title>
             </header>
             <Text size="md">{d.description}</Text>
             <footer className="pt-2">
-              <Button icon="download" size="sm">
+              <Button to={d.file} download={d.fileName} reloadDocument icon="download" size="sm">
                 Unduh Dokumen
               </Button>
             </footer>

@@ -1,48 +1,17 @@
 import type { Article, ArticleInput, Category, Status } from '../src/lib/articleTypes'
 import { CONTENT_DIR, IMAGE_DIR, IMAGE_URL_PREFIX } from '../src/lib/articleTypes'
+import { SLUG_RE } from './http'
 import { isAuthorised } from './access'
+import { HttpError, json, slugify, str } from './http'
+import { handleLiteratur } from './literatur'
 import type { AccessEnv } from './access'
-import { commit, fileExists, readAllArticleTexts, readFile } from './github'
+import { commit, fileExists, readAllTexts, readFile } from './github'
 import type { GithubEnv } from './github'
 
 type Env = GithubEnv & AccessEnv & { ASSETS: { fetch: (r: Request) => Promise<Response> } }
 
 const IMAGE_TYPES: Record<string, string> = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' }
 const MAX_IMAGE_BYTES = 5 * 1024 * 1024
-const SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/
-
-class HttpError extends Error {
-  status: number
-  constructor(status: number, message: string) {
-    super(message)
-    this.status = status
-  }
-}
-
-const json = (data: unknown, status = 200) =>
-  new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' } })
-
-function slugify(title: string): string {
-  return (
-    title
-      .toLowerCase()
-      .normalize('NFKD')
-      .replace(/[̀-ͯ]/g, '')
-      .replace(/[^a-z0-9]+/g, '-')
-      .replace(/^-+|-+$/g, '')
-      .slice(0, 80)
-      .replace(/-+$/, '') || 'artikel'
-  )
-}
-
-function str(v: unknown, field: string, max: number, required = false): string {
-  if (v === undefined || v === null) v = ''
-  if (typeof v !== 'string') throw new HttpError(400, `Field "${field}" tidak valid.`)
-  const t = v.trim()
-  if (required && !t) throw new HttpError(400, `Field "${field}" wajib diisi.`)
-  if (t.length > max) throw new HttpError(400, `Field "${field}" terlalu panjang.`)
-  return t
-}
 
 function parseInput(body: unknown): ArticleInput & { imageRaw: string } {
   if (!body || typeof body !== 'object') throw new HttpError(400, 'Body tidak valid.')
@@ -112,7 +81,7 @@ async function handle(req: Request, env: Env, url: URL): Promise<Response> {
 
   // List
   if (req.method === 'GET' && !slug) {
-    const articles = (await readAllArticleTexts(env)).map((t) => JSON.parse(t) as Article)
+    const articles = (await readAllTexts(env, CONTENT_DIR)).map((t) => JSON.parse(t) as Article)
     return json({ articles })
   }
 
@@ -163,9 +132,14 @@ export default {
     const url = new URL(req.url)
     if (!url.pathname.startsWith('/api/')) return env.ASSETS.fetch(req)
     if (!(await isAuthorised(req, env))) return json({ error: 'Tidak diizinkan.' }, 401)
-    if (!url.pathname.startsWith('/api/articles')) return json({ error: 'Tidak ditemukan.' }, 404)
+    const route = url.pathname.startsWith('/api/articles')
+      ? handle
+      : url.pathname.startsWith('/api/literatur')
+        ? handleLiteratur
+        : null
+    if (!route) return json({ error: 'Tidak ditemukan.' }, 404)
     try {
-      return await handle(req, env, url)
+      return await route(req, env, url)
     } catch (e) {
       if (e instanceof HttpError) return json({ error: e.message }, e.status)
       console.error(e)

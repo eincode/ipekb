@@ -16,7 +16,7 @@ export function CmsHeader() {
             <Logo variant="cms" />
           </Link>
           <Badge variant="status" className="hidden sm:inline-flex">
-            CMS Artikel
+            CMS
           </Badge>
         </div>
         <div className="flex items-center gap-4">

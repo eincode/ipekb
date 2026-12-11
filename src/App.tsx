@@ -1,4 +1,4 @@
-import { BrowserRouter, Route, Routes } from 'react-router-dom'
+import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import { CmsLayout, SiteLayout } from './components/ui'
 import HomePage from './pages/HomePage'
 import PawartaPage from './pages/PawartaPage'
@@ -8,6 +8,7 @@ import LiteraturPage from './pages/LiteraturPage'
 import KontakPage from './pages/KontakPage'
 import ArtikelDetailPage from './pages/ArtikelDetailPage'
 import CmsArtikelPage from './pages/CmsArtikelPage'
+import CmsLiteraturPage from './pages/CmsLiteraturPage'
 
 export default function App() {
   return (
@@ -24,7 +25,9 @@ export default function App() {
           <Route path="kontak" element={<KontakPage />} />
         </Route>
         <Route path="cms" element={<CmsLayout />}>
+          <Route index element={<Navigate to="artikel" replace />} />
           <Route path="artikel" element={<CmsArtikelPage />} />
+          <Route path="literatur" element={<CmsLiteraturPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
