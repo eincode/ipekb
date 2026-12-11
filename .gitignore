@@ -23,3 +23,10 @@ dist-ssr
 *.sln
 *.sw?
 .wrangler
+
+# Yarn
+.yarn/*
+!.yarn/patches
+!.yarn/releases
+!.yarn/plugins
+.pnp.*
