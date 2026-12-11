@@ -10,4 +10,6 @@ export default defineConfig({
     babel({ presets: [reactCompilerPreset()] }),
     tailwindcss(),
   ],
+  // `yarn dev:api` runs the Worker on :8787; the CMS talks to it through this proxy.
+  server: { proxy: { '/api': 'http://localhost:8787' } },
 })

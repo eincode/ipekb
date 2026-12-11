@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { Button, CarouselIndicators, Container, Display, HighlightCard } from '../components/ui'
-import { PAWARTA_ARTICLES } from '../data/pawarta'
+import { getArticles } from '../lib/articles'
 
-const SLIDES = PAWARTA_ARTICLES.slice(0, 4)
+const SLIDES = getArticles('Pawarta').slice(0, 4)
 const AUTOPLAY_MS = 6000
 
 export default function HomePage() {

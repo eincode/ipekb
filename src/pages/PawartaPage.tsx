@@ -1,5 +1,7 @@
 import { Container, PageTitle, CardInteractive } from '../components/ui'
-import { PAWARTA_ARTICLES as ARTICLES } from '../data/pawarta'
+import { getArticles } from '../lib/articles'
+
+const ARTICLES = getArticles('Pawarta')
 
 export default function PawartaPage() {
   return (

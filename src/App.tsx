@@ -18,6 +18,7 @@ export default function App() {
           <Route path="pawarta" element={<PawartaPage />} />
           <Route path="pawarta/:slug" element={<ArtikelDetailPage />} />
           <Route path="opini" element={<OpiniPage />} />
+          <Route path="opini/:slug" element={<ArtikelDetailPage category="Opini" />} />
           <Route path="profil" element={<ProfilPage />} />
           <Route path="literatur" element={<LiteraturPage />} />
           <Route path="kontak" element={<KontakPage />} />

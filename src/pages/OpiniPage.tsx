@@ -10,10 +10,10 @@ import {
   PageTitle,
   Text,
 } from '../components/ui'
-import { OPINI_ARTICLES } from '../data/opini'
+import { excerpt, getArticles } from '../lib/articles'
 
 export default function OpiniPage() {
-  const [featured, ...essays] = OPINI_ARTICLES
+  const [featured, ...essays] = getArticles('Opini')
 
   return (
     <Container className="py-10 flex flex-col gap-10">
@@ -48,7 +48,9 @@ export default function OpiniPage() {
           className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center"
         >
           <div className="md:col-span-6 aspect-[16/10] rounded-sm overflow-hidden bg-light-surface-container">
-            <img src={featured.image} alt={featured.imageAlt} className="w-full h-full object-cover" />
+            {featured.image && (
+              <img src={featured.image} alt={featured.imageAlt || featured.title} className="w-full h-full object-cover" />
+            )}
           </div>
           <div className="md:col-span-6 flex flex-col gap-3">
             <Label upper tone="navy">
@@ -57,7 +59,7 @@ export default function OpiniPage() {
             <Heading as="h2" className="text-balance">
               {featured.title}
             </Heading>
-            <Text>{featured.excerpt}</Text>
+            <Text>{excerpt(featured.content)}</Text>
             <div className="flex items-center justify-between pt-2">
               <ArticleMeta author={featured.author} date={featured.date} />
               <Button to={`/opini/${featured.slug}`}>Baca Artikel</Button>
@@ -73,7 +75,7 @@ export default function OpiniPage() {
               key={e.slug}
               category={e.category}
               title={e.title}
-              excerpt={e.excerpt}
+              excerpt={excerpt(e.content)}
               meta={<ArticleMeta author={e.author} date={e.date} />}
               to={`/opini/${e.slug}`}
             />

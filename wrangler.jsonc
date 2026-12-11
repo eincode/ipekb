@@ -2,9 +2,20 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "ipkb",
   "compatibility_date": "2026-12-11",
+  "main": "worker/index.ts",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
+    // Only /api/* runs the Worker; everything else is served as static assets.
+    "run_worker_first": ["/api/*"],
     // Client-side routing: unknown paths (e.g. /pawarta/some-slug) serve index.html
     "not_found_handling": "single-page-application"
+  },
+  "vars": {
+    "GITHUB_REPO": "eincode/ipekb",
+    "GITHUB_BRANCH": "main",
+    // From Zero Trust > Access > Applications. The CMS API refuses requests until both are set.
+    "ACCESS_TEAM_DOMAIN": "",
+    "ACCESS_AUD": ""
   }
 }

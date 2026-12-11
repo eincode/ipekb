@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import {
   Badge,
   Button,
@@ -17,115 +17,154 @@ import {
   Mono,
   cx,
 } from '../components/ui'
-import { PAWARTA_ARTICLES } from '../data/pawarta'
+import type { Article, Category, Status } from '../lib/articleTypes'
+import { cmsApi } from '../lib/cmsApi'
 
-type Category = 'Pawarta' | 'Opini'
-type Status = 'Terbit' | 'Draf'
 type Filter = 'Semua' | Category
-
-interface Article {
-  id: number
-  title: string
-  category: Category
-  date: string
-  status: Status
-  content: string
-  image?: string
-}
 
 interface FormState {
   title: string
   category: Category
   date: string
   status: Status
+  location: string
+  author: string
+  caption: string
 }
 
-const DEFAULT_DATE = '28/10/2025'
 const FILTERS: Filter[] = ['Semua', 'Pawarta', 'Opini']
+const PUBLISH_NOTE = 'Perubahan akan tampil di situs setelah proses build selesai (sekitar 1–2 menit).'
 
-const SEED: Article[] = [
-  ...PAWARTA_ARTICLES.map((a, i) => ({
-    id: i + 1,
-    title: a.title,
-    category: 'Pawarta' as const,
-    date: a.date,
-    status: 'Terbit' as const,
-    content: a.paragraphs.map((p) => `<p>${p}</p>`).join(''),
-    image: a.image,
-  })),
-]
+function today(): string {
+  const d = new Date()
+  return `${String(d.getDate()).padStart(2, '0')}/${String(d.getMonth() + 1).padStart(2, '0')}/${d.getFullYear()}`
+}
+
+function dateValue(d: string): number {
+  const [dd, mm, yyyy] = d.split('/').map(Number)
+  return new Date(yyyy, (mm || 1) - 1, dd || 1).getTime() || 0
+}
+
+const byNewest = (a: Article, b: Article) => dateValue(b.date) - dateValue(a.date)
 
 function toForm(a: Article): FormState {
-  return { title: a.title, category: a.category, date: a.date, status: a.status }
+  return {
+    title: a.title,
+    category: a.category,
+    date: a.date,
+    status: a.status,
+    location: a.location,
+    author: a.author,
+    caption: a.caption,
+  }
 }
 
+const emptyForm = (): FormState => ({
+  title: '',
+  category: 'Pawarta',
+  date: today(),
+  status: 'Terbit',
+  location: '',
+  author: '',
+  caption: '',
+})
+
 export default function CmsArtikelPage() {
-  const [articles, setArticles] = useState<Article[]>(SEED)
-  const [selectedId, setSelectedId] = useState<number | null>(SEED[0].id)
+  const [articles, setArticles] = useState<Article[]>([])
+  const [loading, setLoading] = useState(true)
+  const [loadError, setLoadError] = useState<string | null>(null)
+  const [saving, setSaving] = useState(false)
+  const [selectedSlug, setSelectedSlug] = useState<string | null>(null)
   const [filter, setFilter] = useState<Filter>('Semua')
   const [query, setQuery] = useState('')
-  const [form, setForm] = useState<FormState>(toForm(SEED[0]))
+  const [form, setForm] = useState<FormState>(emptyForm())
   const [toast, setToast] = useState<string | null>(null)
-  const [content, setContent] = useState(SEED[0].content)
-  const [image, setImage] = useState<string | undefined>(SEED[0].image)
+  const [content, setContent] = useState('')
+  const [image, setImage] = useState<string | undefined>(undefined)
   const titleRef = useRef<HTMLInputElement>(null)
+
+  function loadArticle(a: Article) {
+    setSelectedSlug(a.slug)
+    setForm(toForm(a))
+    setContent(a.content)
+    setImage(a.image || undefined)
+  }
+
+  function startNew() {
+    setSelectedSlug(null)
+    setForm(emptyForm())
+    setContent('')
+    setImage(undefined)
+    titleRef.current?.focus()
+  }
+
+  useEffect(() => {
+    let cancelled = false
+    cmsApi
+      .list()
+      .then((list) => {
+        if (cancelled) return
+        const sorted = list.sort(byNewest)
+        setArticles(sorted)
+        if (sorted.length) loadArticle(sorted[0])
+      })
+      .catch((e: Error) => !cancelled && setLoadError(e.message))
+      .finally(() => !cancelled && setLoading(false))
+    return () => {
+      cancelled = true
+    }
+  }, [])
 
   const q = query.trim().toLowerCase()
   const filtered = articles.filter(
     (a) => (filter === 'Semua' || a.category === filter) && (!q || a.title.toLowerCase().includes(q)),
   )
 
-  const isNew = selectedId === null
+  const isNew = selectedSlug === null
+  const busy = loading || saving
 
-  function loadArticle(a: Article) {
-    setSelectedId(a.id)
-    setForm(toForm(a))
-    setContent(a.content)
-    setImage(a.image)
-  }
-
-  function startNew() {
-    setSelectedId(null)
-    setForm({ title: '', category: 'Pawarta', date: DEFAULT_DATE, status: 'Terbit' })
-    setContent('')
-    setImage(undefined)
-    titleRef.current?.focus()
-  }
-
-  function save() {
+  async function save() {
     const title = form.title.trim()
     if (!title) {
       setToast('Judul artikel tidak boleh kosong.')
       return
     }
-    const payload = {
-      title,
-      category: form.category,
-      date: form.date.trim() || DEFAULT_DATE,
-      status: form.status,
-      content,
-      image,
+    if (!/^\d{2}\/\d{2}\/\d{4}$/.test(form.date.trim())) {
+      setToast('Tanggal harus berformat DD/MM/YYYY.')
+      return
     }
-    if (selectedId === null) {
-      const id = articles.length ? Math.max(...articles.map((a) => a.id)) + 1 : 1
-      const created: Article = { id, ...payload }
-      setArticles([created, ...articles])
-      loadArticle(created)
-      setToast('Artikel baru berhasil ditambahkan.')
-    } else {
-      const updated: Article = { id: selectedId, ...payload }
-      setArticles(articles.map((a) => (a.id === selectedId ? updated : a)))
-      loadArticle(updated)
-      setToast('Artikel berhasil diperbarui.')
+    const payload = { ...form, title, date: form.date.trim(), content, image: image ?? '', imageAlt: '' }
+    setSaving(true)
+    try {
+      const saved = selectedSlug === null ? await cmsApi.create(payload) : await cmsApi.update(selectedSlug, payload)
+      setArticles((list) => [saved, ...list.filter((a) => a.slug !== saved.slug)].sort(byNewest))
+      loadArticle(saved)
+      setToast(`${selectedSlug === null ? 'Artikel baru berhasil ditambahkan.' : 'Artikel berhasil diperbarui.'} ${PUBLISH_NOTE}`)
+    } catch (e) {
+      setToast(`Gagal menyimpan: ${(e as Error).message}`)
+    } finally {
+      setSaving(false)
     }
   }
 
-  function remove(id: number) {
-    const rest = articles.filter((a) => a.id !== id)
-    setArticles(rest)
-    setToast('Artikel telah dihapus.')
-    if (rest.length > 0) loadArticle(rest[0])
-    else startNew()
+  async function remove(slug: string) {
+    const target = articles.find((a) => a.slug === slug)
+    if (!window.confirm(`Hapus artikel "${target?.title ?? ''}"? Tindakan ini tidak dapat dibatalkan dari CMS.`)) return
+    setSaving(true)
+    try {
+      await cmsApi.remove(slug)
+      const rest = articles.filter((a) => a.slug !== slug)
+      setArticles(rest)
+      setToast(`Artikel telah dihapus. ${PUBLISH_NOTE}`)
+      if (selectedSlug === slug) {
+        if (rest.length > 0) loadArticle(rest[0])
+        else startNew()
+      }
+    } catch (e) {
+      setToast(`Gagal menghapus: ${(e as Error).message}`)
+    } finally {
+      setSaving(false)
+    }
   }
 
   const badgeLabel = isNew ? 'Baru' : form.status
@@ -136,7 +175,7 @@ export default function CmsArtikelPage() {
         <div className="flex flex-col gap-1">
           <Heading as="h1">Kelola Artikel Pawarta &amp; Opini</Heading>
           <Text>
-            Tambah artikel baru, sunting naskah dengan editor teks kaya, atau hapus artikel yang tidak diperlukan.
+            Tambah artikel baru, sunting naskah dengan editor teks kaya, atau hapus artikel yang tidak diperlukan. Setiap perubahan disimpan ke repositori dan diterbitkan otomatis.
           </Text>
         </div>
         <Button icon="add" onClick={startNew} className="shrink-0">
@@ -176,15 +215,15 @@ export default function CmsArtikelPage() {
           <ul className="divide-y divide-light-outline-variant max-h-[620px] overflow-y-auto">
             {filtered.length === 0 && (
               <li className="p-6 text-center text-body-md text-light-on-surface-variant">
-                Belum ada artikel yang sesuai filter.
+                {loading ? 'Memuat artikel...' : loadError ? `Gagal memuat artikel: ${loadError}` : 'Belum ada artikel yang sesuai filter.'}
               </li>
             )}
             {filtered.map((a) => (
               <li
-                key={a.id}
+                key={a.slug}
                 className={cx(
                   'flex items-start justify-between gap-3 p-4 transition-colors duration-state-change',
-                  a.id === selectedId
+                  a.slug === selectedSlug
                     ? 'bg-light-surface-container'
                     : 'hover:bg-light-surface-container-low',
                 )}
@@ -192,7 +231,7 @@ export default function CmsArtikelPage() {
                 <button
                   type="button"
                   onClick={() => loadArticle(a)}
-                  aria-current={a.id === selectedId}
+                  aria-current={a.slug === selectedSlug}
                   className="min-w-0 flex-1 flex flex-col gap-1.5 text-left cursor-pointer"
                 >
                   <span className="flex items-center gap-2">
@@ -208,7 +247,8 @@ export default function CmsArtikelPage() {
                   variant="danger"
                   icon="delete"
                   label="Hapus artikel"
-                  onClick={() => remove(a.id)}
+                  disabled={busy}
+                  onClick={() => remove(a.slug)}
                 />
               </li>
             ))}
@@ -255,7 +295,7 @@ export default function CmsArtikelPage() {
               <Input
                 type="text"
                 mono
-                placeholder={DEFAULT_DATE}
+                placeholder="DD/MM/YYYY"
                 value={form.date}
                 onChange={(e) => setForm({ ...form, date: e.target.value })}
               />
@@ -272,7 +312,40 @@ export default function CmsArtikelPage() {
             </label>
           </div>
 
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-light-on-surface">Penulis</span>
+              <Input
+                type="text"
+                placeholder="Nama penulis atau bidang"
+                value={form.author}
+                onChange={(e) => setForm({ ...form, author: e.target.value })}
+              />
+            </label>
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-light-on-surface">Lokasi</span>
+              <Input
+                type="text"
+                placeholder="Contoh: Semarang, Jawa Tengah"
+                value={form.location}
+                onChange={(e) => setForm({ ...form, location: e.target.value })}
+              />
+            </label>
+          </div>
+
           <ImageUpload value={image} onChange={setImage} />
+
+          {image && (
+            <label className="flex flex-col gap-1.5">
+              <span className="font-label text-label-md text-light-on-surface">Keterangan Gambar</span>
+              <Input
+                type="text"
+                placeholder="Keterangan singkat di bawah gambar"
+                value={form.caption}
+                onChange={(e) => setForm({ ...form, caption: e.target.value })}
+              />
+            </label>
+          )}
 
           <div className="flex flex-col gap-1.5">
             <span className="font-label text-label-md text-light-on-surface">Isi Artikel</span>
@@ -283,14 +356,14 @@ export default function CmsArtikelPage() {
             <Button
               variant="danger"
               icon="delete"
-              disabled={isNew}
-              onClick={() => selectedId !== null && remove(selectedId)}
+              disabled={isNew || busy}
+              onClick={() => selectedSlug !== null && remove(selectedSlug)}
             >
               Hapus Artikel
             </Button>
             <div className="flex items-center gap-3">
-              <Button icon="save" onClick={save}>
-                {isNew ? 'Simpan Artikel' : 'Perbarui Artikel'}
+              <Button icon="save" onClick={save} disabled={busy}>
+                {saving ? 'Menyimpan...' : isNew ? 'Simpan Artikel' : 'Perbarui Artikel'}
               </Button>
             </div>
           </div>
