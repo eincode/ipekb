@@ -1,0 +1,551 @@
+<!DOCTYPE html><html lang="id"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CMS Redaksi — DPD IPeKB Indonesia Provinsi Jawa Tengah</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-navy': '#0F3A68',
+        'brand-gold': '#F5D042',
+        'light-primary': '#002448',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#0F3A68',
+        'light-on-primary-container': '#FFFFFF',
+        'light-secondary': '#715D00',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FDD749',
+        'light-on-secondary-container': '#231B00',
+        'light-tertiary': '#3B1B00',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#5B2D00',
+        'light-on-tertiary-container': '#FFDCC4',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FFFFFF',
+        'light-on-background': '#0B1C30',
+        'light-surface': '#FFFFFF',
+        'light-surface-dim': '#EFF4FF',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F8F9FF',
+        'light-surface-container': '#EFF4FF',
+        'light-surface-container-high': '#E5EEFF',
+        'light-surface-container-highest': '#DCE9FF',
+        'light-on-surface': '#0B1C30',
+        'light-surface-variant': '#DFE2EC',
+        'light-on-surface-variant': '#43474F',
+        'light-outline': '#737780',
+        'light-outline-variant': '#C3C6D0',
+        'light-inverse-surface': '#213145',
+        'light-inverse-on-surface': '#EAF1FF',
+        'light-inverse-primary': '#A5C8FF',
+        'light-shadow': '#000000',
+        'light-scrim': '#000000',
+        'dark-primary': '#A5C8FF',
+        'dark-on-primary': '#00315E',
+        'dark-primary-container': '#0F3A68',
+        'dark-on-primary-container': '#D4E3FF',
+        'dark-secondary': '#E8C436',
+        'dark-on-secondary': '#3B2F00',
+        'dark-secondary-container': '#BF9E00',
+        'dark-on-secondary-container': '#231B00',
+        'dark-tertiary': '#FFB780',
+        'dark-on-tertiary': '#4E2600',
+        'dark-tertiary-container': '#5B2D00',
+        'dark-on-tertiary-container': '#FFDCC4',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#031427',
+        'dark-on-background': '#D3E4FE',
+        'dark-surface': '#031427',
+        'dark-surface-dim': '#031427',
+        'dark-surface-bright': '#2A3A4F',
+        'dark-surface-container-lowest': '#000F21',
+        'dark-surface-container-low': '#0B1C30',
+        'dark-surface-container': '#102034',
+        'dark-surface-container-high': '#1B2B3F',
+        'dark-surface-container-highest': '#26364A',
+        'dark-on-surface': '#D3E4FE',
+        'dark-surface-variant': '#43474F',
+        'dark-on-surface-variant': '#C3C6D0',
+        'dark-outline': '#8D919A',
+        'dark-outline-variant': '#43474F',
+        'dark-inverse-surface': '#D3E4FE',
+        'dark-inverse-on-surface': '#213145',
+        'dark-inverse-primary': '#3C6090',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'xl': '16px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '800' }],
+        'headline-lg': ['34px', { lineHeight: '42px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '32px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '700' }],
+        'title-lg': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500&amp;family=Wix+Madefor+Display:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="min-h-[1024px] flex flex-col bg-light-surface-container-low text-light-on-surface font-body" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- CMS Top Header -->
+  <header class="w-full bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-6 lg:px-8 py-3 flex items-center justify-between gap-6">
+      <div class="flex items-center gap-4">
+        <a href="../home/Home.html" class="flex items-center gap-3 shrink-0 focus-visible:outline focus-visible:outline-2 focus-visible:outline-light-primary">
+          <svg class="w-10 h-10 shrink-0" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+            <circle cx="24" cy="24" r="22" fill="#0F3A68" stroke="#F5D042" stroke-width="2.5"></circle>
+            <path d="M24 11C18.5 11 14 15.5 14 21C14 27.5 24 37 24 37C24 37 34 27.5 34 21C34 15.5 29.5 11 24 11Z" fill="#F5D042"></path>
+            <circle cx="24" cy="20" r="4.5" fill="#0F3A68"></circle>
+            <path d="M16 32C18.5 29.5 21 28.5 24 28.5C27 28.5 29.5 29.5 32 32" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"></path>
+          </svg>
+          <div class="flex flex-col leading-tight">
+            <span data-design-text-token="label-md" class="font-headline text-label-md text-brand-navy tracking-wide">DPD IPeKB JAWA TENGAH</span>
+            <span data-design-text-token="label-sm" class="font-body text-label-sm text-light-on-surface-variant">Panel Redaksi &amp; Manajemen Artikel</span>
+          </div>
+        </a>
+        <span data-design-text-token="label-md" class="hidden sm:inline-flex px-3 py-1 rounded-full bg-light-surface-container text-brand-navy font-label text-label-md">CMS Artikel</span>
+      </div>
+
+      <div class="flex items-center gap-4">
+        <a href="../pawarta/Pawarta.html" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-brand-navy font-headline text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">open_in_new</span>
+          <span data-design-text-token="label-lg">Lihat Portal</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Workspace -->
+  <main class="flex-1 w-full max-w-7xl mx-auto px-6 lg:px-8 py-8 flex flex-col gap-6">
+    <!-- Top Action Bar -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div class="flex flex-col gap-1">
+        <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-brand-navy">Kelola Artikel Pawarta &amp; Opini</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">Tambah artikel baru, sunting naskah dengan editor teks kaya, atau hapus artikel yang tidak diperlukan.</p>
+      </div>
+
+      <button id="btn-new-article" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-headline text-label-lg hover:opacity-90 transition-opacity duration-state-change shrink-0">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">add</span>
+        <span data-design-text-token="label-lg">Tambah Artikel</span>
+      </button>
+    </div>
+
+    <!-- Status Toast (Hidden by default) -->
+    <div id="cms-toast" role="status" class="hidden px-4 py-3 rounded-sm bg-light-primary-container text-light-on-primary-container font-body text-body-md flex items-center justify-between gap-4">
+      <span id="cms-toast-msg" data-design-text-token="body-md">Perubahan artikel disimpan.</span>
+      <button type="button" id="cms-toast-close" aria-label="Tutup notifikasi" class="text-light-on-primary-container hover:opacity-80">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </div>
+
+    <!-- Two-Pane CMS Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left Pane: Article List -->
+      <section aria-label="Daftar Artikel" class="lg:col-span-5 bg-light-surface border border-light-outline-variant rounded-md flex flex-col overflow-hidden">
+        <div class="p-4 border-b border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-brand-navy">Daftar Artikel (<span id="article-count" class="tabular-nums">4</span>)</h2>
+            <div class="flex items-center gap-1.5">
+              <button type="button" data-filter="Semua" class="filter-btn px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md">Semua</button>
+              <button type="button" data-filter="Pawarta" class="filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container">Pawarta</button>
+              <button type="button" data-filter="Opini" class="filter-btn px-3 py-1 rounded-full bg-light-surface-container-low text-light-on-surface-variant font-label text-label-md hover:bg-light-surface-container">Opini</button>
+            </div>
+          </div>
+          <label class="relative flex items-center">
+            <span class="material-symbols-outlined absolute left-3 text-light-on-surface-variant text-title-md" aria-hidden="true">search</span>
+            <input id="search-articles" type="search" placeholder="Cari judul artikel..." class="w-full pl-9 pr-3 py-2 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-navy focus:ring-1 focus:ring-brand-navy">
+          </label>
+        </div>
+
+        <ul id="article-list" class="divide-y divide-light-outline-variant max-h-[620px] overflow-y-auto">
+          <!-- Populated by inline script -->
+        </ul>
+      </section>
+
+      <!-- Right Pane: Rich Text Editor -->
+      <section aria-label="Editor Artikel" class="lg:col-span-7 bg-light-surface border border-light-outline-variant rounded-md p-6 flex flex-col gap-5">
+        <div class="flex items-center justify-between pb-3 border-b border-light-outline-variant">
+          <h2 id="editor-heading" data-design-text-token="title-lg" class="font-headline text-title-lg text-brand-navy">Sunting Artikel</h2>
+          <span id="editor-status-badge" data-design-text-token="label-md" class="px-3 py-1 rounded-full bg-light-surface-container text-brand-navy font-label text-label-md">Terbit</span>
+        </div>
+
+        <!-- Title -->
+        <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="w-full flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Judul Artikel</span>
+          <input id="field-title" type="text" placeholder="Masukkan judul artikel..." class="w-full px-3.5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md placeholder:text-light-on-surface-variant focus:border-brand-navy focus:ring-1 focus:ring-brand-navy">
+        </label>
+
+        <!-- Category, Date, Status Row -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Kategori</span>
+            <select id="field-category" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-brand-navy focus:ring-1 focus:ring-brand-navy">
+              <option value="Pawarta">Pawarta</option>
+              <option value="Opini">Opini</option>
+            </select>
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Tanggal (DD/MM/YYYY)</span>
+            <input id="field-date" type="text" placeholder="28/10/2025" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-mono text-mono-md tabular-nums focus:border-brand-navy focus:ring-1 focus:ring-brand-navy">
+          </label>
+
+          <label class="flex flex-col gap-1.5">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Status</span>
+            <select id="field-status" class="w-full px-3 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-body text-body-md focus:border-brand-navy focus:ring-1 focus:ring-brand-navy">
+              <option value="Terbit">Terbit</option>
+              <option value="Draf">Draf</option>
+            </select>
+          </label>
+        </div>
+
+        <!-- Rich Text Editor -->
+        <div class="flex flex-col gap-1.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Isi Artikel (Rich Text Editor)</span>
+          <div class="border border-light-outline-variant rounded-sm overflow-hidden flex flex-col">
+            <!-- Formatting Toolbar -->
+            <div role="toolbar" aria-label="Toolbar pemformatan teks" class="bg-light-surface-container-low border-b border-light-outline-variant px-2 py-1.5 flex flex-wrap items-center gap-1">
+              <button type="button" data-cmd="bold" aria-label="Tebal" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_bold</span>
+              </button>
+              <button type="button" data-cmd="italic" aria-label="Miring" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_italic</span>
+              </button>
+              <button type="button" data-cmd="underline" aria-label="Garis bawah" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_underlined</span>
+              </button>
+              <span class="w-px h-5 bg-light-outline-variant mx-1" aria-hidden="true"></span>
+              <button type="button" data-cmd="formatBlock" data-val="H3" aria-label="Subjudul" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">title</span>
+              </button>
+              <button type="button" data-cmd="insertUnorderedList" aria-label="Daftar poin" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_bulleted</span>
+              </button>
+              <button type="button" data-cmd="insertOrderedList" aria-label="Daftar bernomor" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_list_numbered</span>
+              </button>
+              <button type="button" data-cmd="formatBlock" data-val="BLOCKQUOTE" aria-label="Kutipan" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_quote</span>
+              </button>
+              <span class="w-px h-5 bg-light-outline-variant mx-1" aria-hidden="true"></span>
+              <button type="button" data-cmd="removeFormat" aria-label="Hapus format" class="rte-btn p-1.5 rounded-sm text-light-on-surface hover:bg-light-surface-container transition-colors duration-state-change">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">format_clear</span>
+              </button>
+            </div>
+
+            <!-- Editable Area -->
+            <div id="rich-editor" contenteditable="true" aria-label="Konten artikel" class="min-h-[260px] p-4 bg-light-surface text-light-on-surface font-body text-body-md leading-relaxed focus:outline-none focus:ring-1 focus:ring-inset focus:ring-brand-navy"></div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="pt-3 border-t border-light-outline-variant flex flex-wrap items-center justify-between gap-4">
+          <button id="btn-delete" type="button" class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-sm border border-light-error text-light-error bg-light-surface font-headline text-label-lg hover:bg-light-error-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>
+            <span data-design-text-token="label-lg">Hapus Artikel</span>
+          </button>
+
+          <div class="flex items-center gap-3">
+            <button id="btn-save-draft" type="button" class="inline-flex items-center justify-center px-5 py-2.5 rounded-sm border border-light-outline-variant bg-light-surface text-light-on-surface font-headline text-label-lg hover:bg-light-surface-container-low transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Simpan Draf</span>
+            </button>
+            <button id="btn-save-publish" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center gap-1.5 px-6 py-2.5 rounded-sm bg-light-secondary-container text-light-on-secondary-container font-headline text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">save</span>
+              <span id="btn-save-label" data-design-text-token="label-lg">Perbarui Artikel</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var articles = [
+        {
+          id: 1,
+          title: '“Mak Eka Home Of Love” Sebagai bentuk kecintaan dari IPeKB Jawa Tengah',
+          category: 'Pawarta',
+          date: '28/10/2025',
+          status: 'Terbit',
+          content: '<p>Dewan Pengurus Daerah (DPD) IPeKB Indonesia Provinsi Jawa Tengah menyelenggarakan Rapat Kerja Daerah yang dirangkaikan dengan malam keakraban perpisahan purna tugas bertajuk <em>“Mak Eka Home Of Love”</em>.</p><p>Kegiatan ini dihadiri perwakilan pengurus dari 35 kabupaten/kota se-Jawa Tengah untuk menyelaraskan program kerja tahun 2026.</p>'
+        },
+        {
+          id: 2,
+          title: 'Rapat Kerja Daerah IPeKB Jateng Rumuskan Program Kerja 2026',
+          category: 'Pawarta',
+          date: '27/10/2025',
+          status: 'Terbit',
+          content: '<p>Forum rapat kerja membahas penguatan kompetensi penyuluh, percepatan penurunan stunting, dan pemutakhiran basis data keluarga di seluruh wilayah Jawa Tengah.</p>'
+        },
+        {
+          id: 3,
+          title: 'Transformasi Penyuluhan Keluarga di Era Digital: Tantangan Lintas Generasi',
+          category: 'Opini',
+          date: '24/10/2025',
+          status: 'Terbit',
+          content: '<p>Pendekatan komunikasi interpersonal penyuluh di lapangan kini perlu berpadu dengan kanal digital agar pesan pembangunan keluarga menjangkau pasangan usia subur secara tepat sasaran.</p>'
+        },
+        {
+          id: 4,
+          title: 'Kemeriahan Porseni Penyuluh KB Se-Jawa Tengah Perkuat Solidaritas',
+          category: 'Pawarta',
+          date: '19/10/2025',
+          status: 'Draf',
+          content: '<p>Ajang Porseni mempertemukan penyuluh lintas angkatan dalam suasana sportivitas dan kebersamaan.</p>'
+        }
+      ];
+
+      var selectedId = 1;
+      var activeFilter = 'Semua';
+      var searchQuery = '';
+
+      var listEl = document.getElementById('article-list');
+      var countEl = document.getElementById('article-count');
+      var editorHeading = document.getElementById('editor-heading');
+      var statusBadge = document.getElementById('editor-status-badge');
+      var fieldTitle = document.getElementById('field-title');
+      var fieldCategory = document.getElementById('field-category');
+      var fieldDate = document.getElementById('field-date');
+      var fieldStatus = document.getElementById('field-status');
+      var richEditor = document.getElementById('rich-editor');
+      var saveLabel = document.getElementById('btn-save-label');
+      var toastEl = document.getElementById('cms-toast');
+      var toastMsg = document.getElementById('cms-toast-msg');
+
+      function showToast(msg) {
+        toastMsg.textContent = msg;
+        toastEl.classList.remove('hidden');
+      }
+
+      document.getElementById('cms-toast-close').addEventListener('click', function () {
+        toastEl.classList.add('hidden');
+      });
+
+      function renderList() {
+        var filtered = articles.filter(function (a) {
+          var matchCat = activeFilter === 'Semua' || a.category === activeFilter;
+          var matchSearch = !searchQuery || a.title.toLowerCase().indexOf(searchQuery.toLowerCase()) !== -1;
+          return matchCat && matchSearch;
+        });
+
+        countEl.textContent = filtered.length;
+        listEl.innerHTML = '';
+
+        if (filtered.length === 0) {
+          var empty = document.createElement('li');
+          empty.className = 'p-6 text-center text-body-md text-light-on-surface-variant';
+          empty.textContent = 'Belum ada artikel yang sesuai filter.';
+          listEl.appendChild(empty);
+          return;
+        }
+
+        filtered.forEach(function (article) {
+          var isSelected = article.id === selectedId;
+          var li = document.createElement('li');
+          li.className = 'p-4 cursor-pointer transition-colors duration-state-change ' +
+            (isSelected ? 'bg-light-surface-container' : 'hover:bg-light-surface-container-low');
+
+          li.innerHTML =
+            '<div class="flex items-start justify-between gap-3">' +
+              '<div class="min-w-0 flex-1 flex flex-col gap-1.5">' +
+                '<div class="flex items-center gap-2">' +
+                  '<span class="px-2 py-0.5 rounded-sm bg-light-surface-container-high text-brand-navy font-label text-label-md">' + article.category + '</span>' +
+                  '<span class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">' + article.date + '</span>' +
+                  '<span class="font-label text-label-md text-light-on-surface-variant">• ' + article.status + '</span>' +
+                '</div>' +
+                '<h3 class="font-headline text-title-md text-light-on-surface line-clamp-2">' + article.title + '</h3>' +
+              '</div>' +
+              '<button type="button" data-delete-id="' + article.id + '" aria-label="Hapus artikel" class="p-1.5 rounded-sm text-light-on-surface-variant hover:text-light-error hover:bg-light-error-container transition-colors duration-state-change">' +
+                '<span class="material-symbols-outlined text-title-md" aria-hidden="true">delete</span>' +
+              '</button>' +
+            '</div>';
+
+          li.addEventListener('click', function (e) {
+            var delBtn = e.target.closest('[data-delete-id]');
+            if (delBtn) {
+              deleteArticle(Number(delBtn.getAttribute('data-delete-id')));
+              return;
+            }
+            loadArticle(article.id);
+          });
+
+          listEl.appendChild(li);
+        });
+      }
+
+      function loadArticle(id) {
+        selectedId = id;
+        var article = articles.find(function (a) { return a.id === id; });
+        if (!article) return;
+        editorHeading.textContent = 'Sunting Artikel';
+        saveLabel.textContent = 'Perbarui Artikel';
+        fieldTitle.value = article.title;
+        fieldCategory.value = article.category;
+        fieldDate.value = article.date;
+        fieldStatus.value = article.status;
+        statusBadge.textContent = article.status;
+        richEditor.innerHTML = article.content;
+        renderList();
+      }
+
+      function resetForNew() {
+        selectedId = null;
+        editorHeading.textContent = 'Tambah Artikel Baru';
+        saveLabel.textContent = 'Terbitkan Artikel';
+        fieldTitle.value = '';
+        fieldCategory.value = 'Pawarta';
+        fieldDate.value = '28/10/2025';
+        fieldStatus.value = 'Terbit';
+        statusBadge.textContent = 'Baru';
+        richEditor.innerHTML = '<p>Tuliskan isi artikel di sini...</p>';
+        fieldTitle.focus();
+        renderList();
+      }
+
+      function saveArticle(statusOverride) {
+        var title = fieldTitle.value.trim();
+        if (!title) {
+          showToast('Judul artikel tidak boleh kosong.');
+          return;
+        }
+        var status = statusOverride || fieldStatus.value;
+        var payload = {
+          title: title,
+          category: fieldCategory.value,
+          date: fieldDate.value.trim() || '28/10/2025',
+          status: status,
+          content: richEditor.innerHTML
+        };
+
+        if (selectedId === null) {
+          var newId = articles.length ? Math.max.apply(null, articles.map(function (a) { return a.id; })) + 1 : 1;
+          payload.id = newId;
+          articles.unshift(payload);
+          selectedId = newId;
+          showToast('Artikel baru berhasil ditambahkan.');
+        } else {
+          articles = articles.map(function (a) {
+            return a.id === selectedId ? Object.assign({}, a, payload) : a;
+          });
+          showToast('Artikel berhasil diperbarui.');
+        }
+        loadArticle(selectedId);
+      }
+
+      function deleteArticle(id) {
+        articles = articles.filter(function (a) { return a.id !== id; });
+        showToast('Artikel telah dihapus.');
+        if (articles.length > 0) {
+          loadArticle(articles[0].id);
+        } else {
+          resetForNew();
+        }
+      }
+
+      document.querySelectorAll('.rte-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var cmd = btn.getAttribute('data-cmd');
+          var val = btn.getAttribute('data-val') || null;
+          richEditor.focus();
+          document.execCommand(cmd, false, val);
+        });
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeFilter = btn.getAttribute('data-filter');
+          document.querySelectorAll('.filter-btn').forEach(function (b) {
+            b.className = 'filter-btn px-3 py-1 rounded-full font-label text-label-md ' +
+              (b === btn
+                ? 'bg-light-primary-container text-light-on-primary-container'
+                : 'bg-light-surface-container-low text-light-on-surface-variant hover:bg-light-surface-container');
+          });
+          renderList();
+        });
+      });
+
+      document.getElementById('search-articles').addEventListener('input', function (e) {
+        searchQuery = e.target.value;
+        renderList();
+      });
+
+      document.getElementById('btn-new-article').addEventListener('click', resetForNew);
+      document.getElementById('btn-save-publish').addEventListener('click', function () { saveArticle(); });
+      document.getElementById('btn-save-draft').addEventListener('click', function () { saveArticle('Draf'); });
+      document.getElementById('btn-delete').addEventListener('click', function () {
+        if (selectedId !== null) deleteArticle(selectedId);
+      });
+
+      loadArticle(1);
+    })();
+  </script>
+
+
+
+</body></html>
