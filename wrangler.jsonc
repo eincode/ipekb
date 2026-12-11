@@ -9,13 +9,13 @@
     // Only /api/* runs the Worker; everything else is served as static assets.
     "run_worker_first": ["/api/*"],
     // Client-side routing: unknown paths (e.g. /pawarta/some-slug) serve index.html
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
   },
   "vars": {
     "GITHUB_REPO": "eincode/ipekb",
     "GITHUB_BRANCH": "main",
     // From Zero Trust > Access > Applications. The CMS API refuses requests until both are set.
-    "ACCESS_TEAM_DOMAIN": "",
-    "ACCESS_AUD": ""
-  }
+    "ACCESS_TEAM_DOMAIN": "polished-mouse-77a8.cloudflareaccess.com",
+    "ACCESS_AUD": "289cdbe0b46ca2bbe4614a1fa89beb755d9f5d90380481e08084a0a707c6e856",
+  },
 }
